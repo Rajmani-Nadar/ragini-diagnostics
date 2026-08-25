@@ -1,14 +1,16 @@
 import { CalendarDays, CheckCircle2, Clock3, Home, Search } from "lucide-react";
-import type { Appointment } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui";
 import AdminAppointments from "@/components/AdminAppointments";
 
 export const dynamic = "force-dynamic";
 export default async function Dashboard() {
-  const appointments = await prisma.appointment
-    .findMany({ orderBy: { createdAt: "desc" }, take: 20 })
-    .catch(() => []);
+  const appointmentsQuery = prisma.appointment.findMany({
+    orderBy: { createdAt: "desc" },
+    take: 20,
+  });
+  type Appointment = Awaited<typeof appointmentsQuery>[number];
+  const appointments = await appointmentsQuery.catch(() => [] as Appointment[]);
   const today = new Date().toISOString().slice(0, 10);
   const stats = [
     {
