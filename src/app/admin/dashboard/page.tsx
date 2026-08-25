@@ -1,4 +1,5 @@
 import { CalendarDays, CheckCircle2, Clock3, Home, Search } from "lucide-react";
+import type { Appointment } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui";
 import AdminAppointments from "@/components/AdminAppointments";
@@ -13,27 +14,31 @@ export default async function Dashboard() {
     {
       label: "Today's appointments",
       value: appointments.filter(
-        (item) => item.appointmentDate.toISOString().slice(0, 10) === today,
+        (item: Appointment) =>
+          item.appointmentDate.toISOString().slice(0, 10) === today,
       ).length,
       icon: CalendarDays,
     },
     {
       label: "Pending appointments",
-      value: appointments.filter((item) => item.status === "Pending").length,
+      value: appointments.filter((item: Appointment) => item.status === "Pending")
+        .length,
       icon: Clock3,
     },
     {
       label: "Completed tests",
-      value: appointments.filter((item) => item.status === "Completed").length,
+      value: appointments.filter(
+        (item: Appointment) => item.status === "Completed",
+      ).length,
       icon: CheckCircle2,
     },
     {
       label: "Home collection",
-      value: appointments.filter((item) => item.homeCollection).length,
+      value: appointments.filter((item: Appointment) => item.homeCollection).length,
       icon: Home,
     },
   ];
-  const initial = appointments.map((item) => ({
+  const initial = appointments.map((item: Appointment) => ({
     ...item,
     appointmentDate: item.appointmentDate.toISOString(),
     serviceSlug: item.serviceSlug,
@@ -59,7 +64,7 @@ export default async function Dashboard() {
           </a>
         </div>
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map(({ label, value, icon: Icon }) => (
+          {stats.map(({ label, value, icon: Icon }: (typeof stats)[number]) => (
             <div key={label} className="rounded-3xl bg-white p-6 shadow-sm">
               <Icon size={20} className="text-teal-500" />
               <div className="mt-6 text-3xl font-extrabold">{value}</div>
