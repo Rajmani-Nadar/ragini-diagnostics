@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-secondary: #14b8a6;
+  --color-secondary-dark: #0f766e;
+  --color-ink: #17243b;
+  --color-muted: #64748b;
+  --color-paper: #f8fbff;
+  --color-surface: #fff;
+  --color-line: #e2e8f0;
+  --color-focus: #93c5fd;
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --blue: var(--color-primary);
+  --teal: var(--color-secondary);
+  --paper: var(--color-paper);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Manrope", sans-serif;
+  letter-spacing: -0.035em;
+}
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.container {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+.section-pad {
+  padding: 104px 0;
+}
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.grid-paper {
+  background-image:
+    linear-gradient(#dce8f6 1px, transparent 1px),
+    linear-gradient(90deg, #dce8f6 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.hero-glow {
+  background:
+    radial-gradient(
+      circle at 25% 40%,
+      rgba(37, 99, 235, 0.12),
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(20, 184, 166, 0.15),
+      transparent 28%
+    ),
+    #eef6ff;
+}
+.pulse-ring {
+  animation: pulse-ring 3.2s ease-out infinite;
+}
+.pulse-ring-delay {
+  animation-delay: 1.1s;
+}
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 32px, 1180px);
+  }
+  .section-pad {
+    padding: 76px 0;
+  }
+}

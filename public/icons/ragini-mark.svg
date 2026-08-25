@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Ragini Diagnostics mark</title>
+  <desc id="desc">A blue and teal medical cross inside a rounded square.</desc>
+  <defs><linearGradient id="raginiGradient" x1="10" y1="8" x2="86" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs>
+  <rect width="96" height="96" rx="27" fill="url(#raginiGradient)"/>
+  <path d="M48 23v50M23 48h50" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="29" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+</svg>

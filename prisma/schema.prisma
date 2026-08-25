@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AppointmentStatus {
+  Pending
+  Confirmed
+  Completed
+  Cancelled
+}
+
+model Appointment {
+  id               String           @id @default(cuid())
+  patientName      String
+  phone            String
+  email            String
+  serviceSlug      String?
+  packageSlug      String?
+  appointmentDate  DateTime
+  appointmentTime  String
+  homeCollection   Boolean          @default(false)
+  address          String?
+  notes            String?
+  status           AppointmentStatus @default(Pending)
+  createdAt        DateTime         @default(now())
+
+  @@index([appointmentDate])
+  @@index([status])
+}
